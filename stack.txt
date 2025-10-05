@@ -1,0 +1,75 @@
+🧱 STACK (LIFO – Last In, First Out)
+🔹 Go
+package main
+import "fmt"
+
+// Stack using slice
+type Stack []int
+
+func (s *Stack) Push(x int) {
+	*s = append(*s, x)
+}
+
+func (s *Stack) Pop() int {
+	if len(*s) == 0 {
+		fmt.Println("Underflow")
+		return -1
+	}
+	top := (*s)[len(*s)-1]
+	*s = (*s)[:len(*s)-1]
+	return top
+}
+
+func (s Stack) Peek() int {
+	if len(s) == 0 {
+		fmt.Println("Empty stack")
+		return -1
+	}
+	return s[len(s)-1]
+}
+
+func main() {
+	var s Stack
+	s.Push(10)
+	s.Push(20)
+	s.Push(30)
+
+	fmt.Println("Top:", s.Peek()) // 30
+	s.Pop()
+	fmt.Println("After pop:", s.Peek()) // 20
+}
+
+
+Output
+
+Top: 30
+After pop: 20
+
+🔹 Python
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, val):
+        self.items.append(val)
+
+    def pop(self):
+        if not self.items:
+            print("Underflow")
+            return None
+        return self.items.pop()
+
+    def peek(self):
+        if not self.items:
+            print("Empty stack")
+            return None
+        return self.items[-1]
+
+# Example usage
+s = Stack()
+s.push(10)
+s.push(20)
+s.push(30)
+print("Top:", s.peek())   # 30
+s.pop()
+print("After pop:", s.peek())  # 20

@@ -1,0 +1,76 @@
+🔹 Go
+package main
+import "fmt"
+
+// Queue using slice
+type Queue []int
+
+func (q *Queue) Enqueue(x int) {
+	*q = append(*q, x)
+}
+
+func (q *Queue) Dequeue() int {
+	if len(*q) == 0 {
+		fmt.Println("Underflow")
+		return -1
+	}
+	val := (*q)[0]
+	*q = (*q)[1:]
+	return val
+}
+
+func (q Queue) Peek() int {
+	if len(q) == 0 {
+		fmt.Println("Empty queue")
+		return -1
+	}
+	return q[0]
+}
+
+func main() {
+	var q Queue
+	q.Enqueue(10)
+	q.Enqueue(20)
+	q.Enqueue(30)
+
+	fmt.Println("Front:", q.Peek()) // 10
+	q.Dequeue()
+	fmt.Println("After dequeue:", q.Peek()) // 20
+}
+
+
+Output
+
+Front: 10
+After dequeue: 20
+
+🔹 Python
+from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+
+    def enqueue(self, val):
+        self.items.append(val)
+
+    def dequeue(self):
+        if not self.items:
+            print("Underflow")
+            return None
+        return self.items.popleft()
+
+    def peek(self):
+        if not self.items:
+            print("Empty queue")
+            return None
+        return self.items[0]
+
+# Example usage
+q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+print("Front:", q.peek())   # 10
+q.dequeue()
+print("After dequeue:", q.peek())  # 20
